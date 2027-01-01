@@ -6,6 +6,8 @@ from pydantic import BaseModel
 
 from .storage import CONSUMED_TOPICS, build_s3_key, create_signed_url
 
+SERVICE_NAME = "edu-documents"
+
 app = FastAPI(title="CampusFlow Documents API", version="1.0.0")
 
 DOCUMENTS: dict[str, dict] = {}
@@ -20,7 +22,7 @@ class TranscriptIn(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "service": "edu-documents", "consumes": CONSUMED_TOPICS}
+    return {"ok": True, "service": SERVICE_NAME, "consumes": CONSUMED_TOPICS}
 
 
 @app.post("/transcripts/request")
